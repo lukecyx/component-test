@@ -6,9 +6,10 @@ import type {
 import { twMerge } from "tailwind-merge";
 
 import Body from "./Body";
+import { CardContext } from "./Context";
 import Footer from "./Footer";
 import Header from "./Header";
-import { CardContext } from "./Context";
+import Image from "./Image";
 
 export type PolymorphicCardProps<E extends ElementType = "div"> = {
   as?: E;
@@ -35,5 +36,6 @@ Card.displayName = "Card";
 Card.Header = Header;
 Card.Body = Body;
 Card.Footer = Footer;
+Card.Image = Image;
 
 export default Card;
