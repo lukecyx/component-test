@@ -14,7 +14,7 @@ function Image({ className, src, alt, ...rest }: ImageProps): ReactElement {
     <img
       alt={alt}
       className={twMerge(
-        "m-0 block w-full p-0 first:rounded-t last:rounded-b only:rounded",
+        "m-0 block h-48 w-full object-cover p-0 first:rounded-t last:rounded-b only:rounded",
         className,
       )}
       src={src}

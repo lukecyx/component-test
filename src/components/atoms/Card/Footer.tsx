@@ -7,11 +7,11 @@ import { twMerge } from "tailwind-merge";
 
 import { useCardContext } from "./Context";
 
-export type PolymorphicFooterProps<E extends ElementType = "footer"> = {
+export type PolymorphicFooterProps<E extends ElementType = "div"> = {
   as?: E;
 } & Omit<ComponentPropsWithoutRef<E>, "as">;
 
-function Footer<E extends ElementType = "footer">({
+function Footer<E extends ElementType = "div">({
   className,
   children,
   as,
@@ -19,9 +19,12 @@ function Footer<E extends ElementType = "footer">({
 }: PolymorphicFooterProps<E>): ReactElement {
   useCardContext("Footer");
 
-  const As = as ?? "footer";
+  const As = as ?? "div";
   return (
-    <As className={twMerge("p-2", className)} {...rest}>
+    <As
+      className={twMerge("p-4 leading-relaxed text-gray-700", className)}
+      {...rest}
+    >
       {children}
     </As>
   );

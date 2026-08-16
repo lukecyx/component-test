@@ -22,7 +22,10 @@ function Body<E extends ElementType = "section">({
   const As = as ?? "section";
   return (
     <As
-      className={twMerge("flex flex-col justify-center p-2", className)}
+      className={twMerge(
+        "flex max-w-prose flex-col justify-center gap-2 p-4 leading-relaxed text-gray-700",
+        className,
+      )}
       {...rest}
     >
       {children}

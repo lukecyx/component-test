@@ -17,12 +17,12 @@ type WithoutHeading = {
   headingLevel?: never;
 };
 
-export type PolymorphicHeaderProps<E extends ElementType = "header"> = ({
+export type PolymorphicHeaderProps<E extends ElementType = "div"> = ({
   as?: E;
 } & Omit<ComponentPropsWithoutRef<E>, "as">) &
   (WithHeading | WithoutHeading);
 
-function Header<E extends ElementType = "header">({
+function Header<E extends ElementType = "div">({
   className,
   children,
   title,
@@ -32,10 +32,13 @@ function Header<E extends ElementType = "header">({
 }: PolymorphicHeaderProps<E>): ReactElement {
   useCardContext("Header");
 
-  const As = as ?? "header";
+  const As = as ?? "div";
   return (
     <As
-      className={twMerge("flex items-center justify-center p-2", className)}
+      className={twMerge(
+        "flex items-center justify-center p-4 leading-snug text-gray-700",
+        className,
+      )}
       {...rest}
     >
       {title && <Heading>{title}</Heading>}
