@@ -8,6 +8,7 @@ import { twMerge } from "tailwind-merge";
 import Body from "./Body";
 import Footer from "./Footer";
 import Header from "./Header";
+import { CardContext } from "./Context";
 
 export type PolymorphicCardProps<E extends ElementType = "div"> = {
   as?: E;
@@ -20,10 +21,13 @@ function Card<E extends ElementType = "div">({
   ...rest
 }: PolymorphicCardProps<E>): ReactElement {
   const As = as ?? "div";
+
   return (
-    <As className={twMerge("w-full rounded shadow-lg", className)} {...rest}>
-      {children}
-    </As>
+    <CardContext.Provider value={true}>
+      <As className={twMerge("w-full rounded shadow-lg", className)} {...rest}>
+        {children}
+      </As>
+    </CardContext.Provider>
   );
 }
 

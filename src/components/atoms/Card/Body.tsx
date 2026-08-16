@@ -5,6 +5,8 @@ import type {
 } from "react";
 import { twMerge } from "tailwind-merge";
 
+import { useCardContext } from "./Context";
+
 export type PolymorphicBodyProps<E extends ElementType = "section"> = {
   as?: E;
 } & Omit<ComponentPropsWithoutRef<E>, "as">;
@@ -15,6 +17,8 @@ function Body<E extends ElementType = "section">({
   as,
   ...rest
 }: PolymorphicBodyProps<E>): ReactElement {
+  useCardContext("Body");
+
   const As = as ?? "section";
   return (
     <As

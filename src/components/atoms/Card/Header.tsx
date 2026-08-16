@@ -5,6 +5,8 @@ import type {
 } from "react";
 import { twMerge } from "tailwind-merge";
 
+import { useCardContext } from "./Context";
+
 type WithHeading = {
   title: string;
   headingLevel: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
@@ -28,6 +30,8 @@ function Header<E extends ElementType = "header">({
   as,
   ...rest
 }: PolymorphicHeaderProps<E>): ReactElement {
+  useCardContext("Header");
+
   const As = as ?? "header";
   return (
     <As
