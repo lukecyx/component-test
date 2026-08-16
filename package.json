@@ -32,6 +32,7 @@
     "@vitejs/plugin-react": "^6.0.4",
     "@vitest/browser-playwright": "latest",
     "@vitest/coverage-v8": "latest",
+    "eslint-plugin-react": "^7.37.5",
     "oxlint": "^1.75.0",
     "playwright": "latest",
     "storybook": "^10.5.8",
