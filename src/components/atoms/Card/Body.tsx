@@ -1,18 +1,28 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type {
+  ComponentPropsWithoutRef,
+  ElementType,
+  ReactElement,
+} from "react";
 import { twMerge } from "tailwind-merge";
 
-function Body({
+export type PolymorphicBodyProps<E extends ElementType = "section"> = {
+  as?: E;
+} & Omit<ComponentPropsWithoutRef<E>, "as">;
+
+function Body<E extends ElementType = "section">({
   className,
   children,
+  as,
   ...rest
-}: ComponentPropsWithoutRef<"section">) {
+}: PolymorphicBodyProps<E>): ReactElement {
+  const As = as ?? "section";
   return (
-    <section
+    <As
       className={twMerge("flex flex-col justify-center p-2", className)}
       {...rest}
     >
       {children}
-    </section>
+    </As>
   );
 }
 

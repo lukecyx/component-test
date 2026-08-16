@@ -1,19 +1,29 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type {
+  ComponentPropsWithoutRef,
+  ElementType,
+  ReactElement,
+} from "react";
 import { twMerge } from "tailwind-merge";
 
 import Body from "./Body";
 import Footer from "./Footer";
 import Header from "./Header";
 
-function Card({
+export type PolymorphicCardProps<E extends ElementType = "div"> = {
+  as?: E;
+} & Omit<ComponentPropsWithoutRef<E>, "as">;
+
+function Card<E extends ElementType = "div">({
   className,
   children,
+  as,
   ...rest
-}: ComponentPropsWithoutRef<"div">) {
+}: PolymorphicCardProps<E>): ReactElement {
+  const As = as ?? "div";
   return (
-    <div className={twMerge("w-full rounded shadow-lg", className)} {...rest}>
+    <As className={twMerge("w-full rounded shadow-lg", className)} {...rest}>
       {children}
-    </div>
+    </As>
   );
 }
 

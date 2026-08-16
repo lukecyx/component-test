@@ -1,15 +1,25 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type {
+  ComponentPropsWithoutRef,
+  ElementType,
+  ReactElement,
+} from "react";
 import { twMerge } from "tailwind-merge";
 
-function Footer({
+export type PolymorphicFooterProps<E extends ElementType = "footer"> = {
+  as?: E;
+} & Omit<ComponentPropsWithoutRef<E>, "as">;
+
+function Footer<E extends ElementType = "footer">({
   className,
   children,
+  as,
   ...rest
-}: ComponentPropsWithoutRef<"footer">) {
+}: PolymorphicFooterProps<E>): ReactElement {
+  const As = as ?? "footer";
   return (
-    <footer className={twMerge("p-2", className)} {...rest}>
+    <As className={twMerge("p-2", className)} {...rest}>
       {children}
-    </footer>
+    </As>
   );
 }
 
