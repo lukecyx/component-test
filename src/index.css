@@ -1,1 +1,14 @@
 @import "tailwindcss";
+/* @plugin "@tailwindcss/forms"; */
+
+@utility focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:ring-slate-700;
+}
+
+@utility focus-none {
+  @apply outline-none focus-visible:ring-0;
+}
+
+@utility focus-within-ring {
+  @apply focus-within:rounded-lg focus-within:ring-2 focus-within:ring-indigo-700 focus-within:ring-offset-2 focus-within:ring-offset-white;
+}
